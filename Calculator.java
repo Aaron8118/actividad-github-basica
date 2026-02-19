@@ -1,29 +1,52 @@
-
-// Calculator.java (rama feature/sub)
 public class Calculator {
-public static int add(int a, int b) { return a + b; }
-public static int sub(int a, int b) { return a - b; }
-
 public static void main(String[] args) {
-if (args.length < 2) {
-System.out.println(
-"Uso: java Calculator <a> <b> [sum|sub]"
-);
+if (args.length != 3) {
+printHelp();
+System.exit(2);
+}
+String op = args[0].toLowerCase();
+double a;
+double b;
+try {
+a = Double.parseDouble(args[1]);
+b = Double.parseDouble(args[2]);
+} catch (NumberFormatException e) {
+System.out.println("Error: Los operandos deben ser números.");
+printHelp();
+System.exit(2);
 return;
 }
-int a = Integer.parseInt(args[0]);
-int b = Integer.parseInt(args[1]);
-String op = (args.length >= 3) ? args[2] : "sum";
-if ("sub".equals(op)) {
-System.out.println(
-"Resultado resta = %d (a=%d, b=%d)%n",
-sub(a, b), a, b
-);
-} else {
-System.out.println(
-"Resultado suma = %d (a=%d, b=%d)%n",
-add(a, b), a, b
-);
+switch (op) {
+case "add":
+System.out.println(a + b);
+break;
+case "sub":
+System.out.println(a - b);
+break;
+case "mul":
+System.out.println(a * b);
+P á g i n a 4 | 8
+break;
+case "div":
+if (b == 0) {
+System.out.println("Error: división por cero.");
+System.exit(1);
 }
+System.out.println(a / b);
+break;
+default:
+System.out.println("Error: operación no válida: " + op);
+printHelp();
+System.exit(2);
+}
+}
+private static void printHelp() {
+System.out.println("Uso:");
+System.out.println(" java Calculator <op> <a> <b>");
+System.out.println("Operaciones:");
+System.out.println(" add | sub | mul | div");
+System.out.println("Ejemplos:");
+System.out.println(" java Calculator add 2 3");
+System.out.println(" java Calculator div 10 2");
 }
 }
